@@ -1,0 +1,137 @@
+#water-cat-overlay {
+  position: fixed;
+  left: 0;
+  bottom: 18px;
+  width: 100vw;
+  height: 170px;
+  z-index: 2147483647;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* The cat begins outside the left edge and walks toward the centre */
+#walking-cat {
+  position: absolute;
+  bottom: 0;
+  left: -180px;
+  width: 150px;
+  pointer-events: none;
+  animation: walk-in 4.5s linear forwards;
+}
+
+#walking-cat img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+/* Cat comes onto the webpage */
+@keyframes walk-in {
+  from {
+    left: -180px;
+  }
+  to {
+    left: calc(50% - 210px);
+  }
+}
+
+/* Pause when the speech bubble appears */
+.cat-stopped {
+  animation-play-state: paused !important;
+}
+
+/* Cat walks to the right and leaves the page */
+.cat-going-away {
+  animation: walk-out 4s linear forwards !important;
+}
+
+@keyframes walk-out {
+  from {
+    left: calc(50% - 210px);
+  }
+  to {
+    left: 110vw;
+  }
+}
+
+/* Speech bubble */
+#water-message {
+  position: absolute;
+  bottom: 85px;
+  left: calc(50% - 45px);
+  min-width: 190px;
+  max-width: 240px;
+  background: white;
+  border: 2px solid #ff9f43;
+  border-radius: 16px;
+  padding: 12px;
+  color: #442200;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  pointer-events: auto;
+  animation: bubble-pop 0.35s ease-out;
+}
+
+#water-message::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 25px;
+  border-width: 12px 12px 0 0;
+  border-style: solid;
+  border-color: white transparent transparent transparent;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes bubble-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#message-text {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#water-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+#water-actions button {
+  border: none;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#drink-btn {
+  background: #2ecc71;
+  color: white;
+}
+
+#drink-btn:hover {
+  background: #20b963;
+}
+
+#later-btn {
+  background: #e5e7eb;
+  color: #222;
+}
+
+#later-btn:hover {
+  background: #d1d5db;
+}

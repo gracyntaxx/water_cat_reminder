@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 260px;
+      font-family: Arial, sans-serif;
+      padding: 14px;
+      background: #fffaf5;
+      color: #3d2a1d;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      width: 70px;
+      padding: 6px;
+      border: 1px solid #f2b880;
+      border-radius: 7px;
+    }
+
+    .countdown-box {
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      background: #fff1df;
+      border: 1px solid #ffba73;
+    }
+
+    .countdown-label {
+      font-size: 12px;
+      color: #74451d;
+    }
+
+    #countdown {
+      margin-top: 4px;
+      font-size: 25px;
+      font-weight: bold;
+      color: #e26d14;
+      letter-spacing: 1px;
+    }
+
+    #today-count {
+      font-weight: bold;
+      color: #168f52;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b5d52;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Water Cat 🐱💧</h2>
+
+  <label for="interval">Remind every (minutes):</label>
+  <input type="number" id="interval" min="1" max="240" value="45" />
+
+  <div class="countdown-box">
+    <div class="countdown-label">Next cat visit in</div>
+    <div id="countdown">Loading...</div>
+  </div>
+
+  <div>
+    Today you drank:
+    <span id="today-count">0</span>
+    glasses.
+  </div>
+
+  <div class="note">
+    Keep a website tab open so the cat can walk in with your reminder.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
